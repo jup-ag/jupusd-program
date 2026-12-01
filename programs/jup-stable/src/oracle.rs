@@ -1,5 +1,5 @@
 use anchor_lang::{prelude::*, solana_program::sysvar::last_restart_slot::LastRestartSlot};
-use doves::AgPriceFeed;
+// use doves::AgPriceFeed;
 use pyth_solana_receiver_sdk::price_update::{Price as PriceV2, PriceUpdateV2};
 use rust_decimal::Decimal;
 use switchboard_on_demand::PullFeedAccountData;
@@ -89,24 +89,24 @@ impl OraclePrice {
         Ok(OraclePrice(price))
     }
 
-    fn from_doves(oracle: &AccountInfo, clock: &Clock, stalesness_threshold: u64) -> Result<Self> {
-        let price = AgPriceFeed::try_deserialize(&mut &oracle.data.borrow()[..])?;
+    // fn from_doves(oracle: &AccountInfo, clock: &Clock, stalesness_threshold: u64) -> Result<Self> {
+    //     let price = AgPriceFeed::try_deserialize(&mut &oracle.data.borrow()[..])?;
 
-        let s: i64 = stalesness_threshold.try_into()?;
-        require!(
-            price.timestamp + s > clock.unix_timestamp,
-            JupStableError::BadOracle
-        );
+    //     let s: i64 = stalesness_threshold.try_into()?;
+    //     require!(
+    //         price.timestamp + s > clock.unix_timestamp,
+    //         JupStableError::BadOracle
+    //     );
 
-        if price.price == 0 {
-            return err!(JupStableError::BadOracle);
-        }
+    //     if price.price == 0 {
+    //         return err!(JupStableError::BadOracle);
+    //     }
 
-        Ok(OraclePrice(Decimal::from_i128_with_scale(
-            price.price as i128,
-            price.expo.abs().try_into()?,
-        )))
-    }
+    //     Ok(OraclePrice(Decimal::from_i128_with_scale(
+    //         price.price as i128,
+    //         price.expo.abs().try_into()?,
+    //     )))
+    // }
 
     pub fn parse_oracles(
         oracles: &[OracleType],
@@ -156,13 +156,14 @@ impl OraclePrice {
                             stalesness_threshold,
                         )
                     },
-                    (OracleType::Doves(doves), &doves::ID_CONST) => {
-                        require!(
-                            doves.account == *account_info.key,
-                            JupStableError::BadOracle
-                        );
-                        OraclePrice::from_doves(account_info, clock, stalesness_threshold)
-                    },
+                    // Doves oracle disabled: OracleType::Doves now falls through to BadOracle.
+                    // (OracleType::Doves(doves), &doves::ID_CONST) => {
+                    //     require!(
+                    //         doves.account == *account_info.key,
+                    //         JupStableError::BadOracle
+                    //     );
+                    //     OraclePrice::from_doves(account_info, clock, stalesness_threshold)
+                    // },
                     _ => err!(JupStableError::BadOracle),
                 },
             )

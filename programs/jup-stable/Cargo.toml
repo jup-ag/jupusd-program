@@ -29,7 +29,7 @@ bytemuck = { workspace = true }
 static_assertions = { workspace = true }
 solana-security-txt = { workspace = true }
 
-doves = { git = "ssh://git@github.com/TeamRaccoons/doves-tibo.git", branch = "anchor-v0.32.1", features = ["no-entrypoint"] }
+# doves = { git = "ssh://git@github.com/TeamRaccoons/doves-tibo.git", branch = "anchor-v0.32.1", features = ["no-entrypoint"] }
 pyth-solana-receiver-sdk = "1.1.0"
 switchboard-on-demand = "0.9.3"
 rust_decimal = { version = "*", features = ["maths"] }

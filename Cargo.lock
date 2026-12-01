@@ -1476,17 +1476,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "doves"
-version = "0.1.0"
-source = "git+ssh://git@github.com/TeamRaccoons/doves-tibo.git?branch=anchor-v0.32.1#4c83e491575d185842c00e90c3adb135240bb439"
-dependencies = [
- "anchor-lang",
- "hex",
- "pyth-solana-receiver-sdk",
- "solana-program",
-]
-
-[[package]]
 name = "downcast"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2571,7 +2560,6 @@ dependencies = [
  "anchor-spl",
  "anyhow",
  "bytemuck",
- "doves",
  "hex-literal",
  "pyth-solana-receiver-sdk",
  "rust_decimal",
