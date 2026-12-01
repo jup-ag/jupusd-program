@@ -20,7 +20,7 @@ use crate::{
 #[cfg(not(feature = "no-entrypoint"))]
 solana_security_txt::security_txt! {
     name: "Jupiter Stable",
-`    project_url: "https://jupusd.money/",
+    project_url: "https://jupusd.money/",
     contacts: "https://security.raccoons.dev/submit/",
     policy: "https://security.raccoons.dev/",
     preferred_languages: "en",
